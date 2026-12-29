@@ -1,0 +1,27 @@
+import { all, findUserById } from '@/lib/db';
+import { json, err } from '@/lib/auth';
+import { publishQueueItem, runAutomation } from '@/lib/runner';
+
+export async function GET(req) {
+  const secret = process.env.CRON_SECRET;
+  const auth = req.headers.get('authorization') || '';
+  const url = new URL(req.url);
+  if (secret && auth !== `Bearer ${secret}` && url.searchParams.get('secret') !== secret)
+    return err('Unauthorized cron request.', 401);
+  const now = Date.now();
+  const queue = (await all('queue_posts')).filter(q => q.status === 'scheduled' && q.scheduled_at && new Date(q.scheduled_at).getTime() <= now);
+  const queueResults = [];
+  for (const item of queue) queueResults.push({ id: item.id, ...(await publishQueueItem(item)) });
+  const automations = (await all('automations')).filter(a => a.active);
+  const autoResults = [];
+  for (const a of automations) {
+    const last = a.last_run ? new Date(a.last_run).getTime() : 0;
+    const gapMs = (24 / Math.max(1, a.posts_per_day || 1)) * 3600 * 1000;
+    if (now - last < gapMs) continue;
+    const user = await findUserById(a.user_id);
+    if (!user) continue;
+    const r = await runAutomation(a, user);
+    autoResults.push({ id: a.id, name: a.name, ok: r.ok, message: r.message });
+  }
+  return json({ ok: true, queueRun: queueResults.length, automationsRun: autoResults.length, autoResults });
+}
