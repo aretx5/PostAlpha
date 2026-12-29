@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { Send, ArrowRight } from 'lucide-react';
 import { useMe } from './ui';
+import { TOOL_COUNT } from '@/lib/tools';
 
 export function Logo() {
   return <Link href="/" className="logo"><span className="logo-mark"><Send size={18} /></span>PostAlpha</Link>;
@@ -43,7 +44,7 @@ export function Footer() {
           </div>
           <div>
             <h4>Tools</h4>
-            <Link href="/tools">All 28 tools</Link>
+            <Link href="/tools">All {TOOL_COUNT} tools</Link>
             <Link href="/app/ai-studio">AI Studio</Link>
             <Link href="/app/composer">Composer</Link>
             <Link href="/app/automations">Automations</Link>

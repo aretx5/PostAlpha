@@ -1,4 +1,5 @@
 'use client';
+import { TOOL_COUNT } from '@/lib/tools';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -28,7 +29,7 @@ export default function AuthForm({ mode }) {
         <form className="auth-card" onSubmit={submit}>
           <span className="badge">{signup ? 'Free forever, no card' : 'Welcome back'}</span>
           <h1 style={{ margin: '14px 0 6px' }}>{signup ? 'Create your account' : 'Log in to PostAlpha'}</h1>
-          <p className="muted small" style={{ marginBottom: 24 }}>{signup ? 'One account opens all 28 tools and the community.' : 'The same login opens every tool and the community.'}</p>
+          <p className="muted small" style={{ marginBottom: 24 }}>{signup ? `One account opens all ${TOOL_COUNT} tools and the community.` : 'The same login opens every tool and the community.'}</p>
           {error && <div className="form-error">{error}</div>}
           {signup && (
             <div className="field">

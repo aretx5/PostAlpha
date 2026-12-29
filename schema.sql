@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   role TEXT DEFAULT 'user',
   gemini_key_enc TEXT,
+  gemini_keys_enc TEXT,
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
@@ -82,6 +83,7 @@ CREATE TABLE IF NOT EXISTS automations (
   active BOOLEAN DEFAULT true,
   last_run TIMESTAMPTZ,
   last_result TEXT,
+  config TEXT,
   created_at TIMESTAMPTZ DEFAULT now()
 );
 

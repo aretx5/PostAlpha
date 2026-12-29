@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { Header, Footer } from '@/components/chrome';
 import { Icon } from '@/components/ui';
-import { TOOLS, CATEGORIES } from '@/lib/tools';
+import { TOOLS, CATEGORIES, TOOL_COUNT } from '@/lib/tools';
+import { ToolCard } from '@/components/tool-cards';
 
 export default function ToolsPage() {
   const [q, setQ] = useState('');
@@ -14,7 +15,7 @@ export default function ToolsPage() {
     <>
       <Header />
       <main className="wrap" style={{ padding: '52px 20px 72px' }}>
-        <span className="badge">28 free tools, one account</span>
+        <span className="badge">{TOOL_COUNT} free tools, one account</span>
         <h1 style={{ fontSize: 40, letterSpacing: '-.025em', margin: '16px 0 10px' }}>Every tool, in one place</h1>
         <p className="muted" style={{ maxWidth: 620, fontSize: 17 }}>Search the toolbox or filter by category. Every tool opens and works with your free account and your own free Gemini key.</p>
         <div style={{ position: 'relative', maxWidth: 520, margin: '28px 0 18px' }}>
@@ -30,15 +31,7 @@ export default function ToolsPage() {
           <div className="card empty"><Search size={36} /><p>No tool matches “{q}”. Try another word.</p></div>
         ) : (
           <div className="grid c4">
-            {list.map(tool => (
-              <Link key={tool.name} href={tool.href} className="card tool-card">
-                <span className="tool-ico"><Icon name={tool.icon} /></span>
-                <span className="badge grey" style={{ alignSelf: 'flex-start' }}>{tool.cat}</span>
-                <h3>{tool.name}</h3>
-                <p>{tool.desc}</p>
-                <span className="small" style={{ color: 'var(--accent-dark)', fontWeight: 650 }}>Open tool →</span>
-              </Link>
-            ))}
+{list.map(tool => <ToolCard key={tool.name} tool={tool} showCat />)}
           </div>
         )}
       </main>

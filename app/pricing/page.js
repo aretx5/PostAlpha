@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { Check, ArrowRight } from 'lucide-react';
 import { Header, Footer } from '@/components/chrome';
+import { TOOL_COUNT } from '@/lib/tools';
+import { PlanComparison } from '@/components/tool-cards';
 
 export default function Pricing() {
   return (
@@ -18,7 +20,7 @@ export default function Pricing() {
             <h2 style={{ marginTop: 14 }}>Free</h2>
             <p className="price">$0 <span className="small muted" style={{ fontWeight: 500 }}>/ forever</span></p>
             <ul className="check-list">
-              {['All 28 tools', 'Full community access', 'Up to 3 accounts per platform', 'Composer, scheduler and automations', 'AI Studio with your free Gemini key', 'Reel Maker and Carousel Maker', 'No card, no trial'].map(x => (
+              {[`All ${TOOL_COUNT} tools`, 'Full community access', 'Up to 3 accounts per platform + 4 blogs', 'Composer, scheduler and automations', 'AI Studio with your free Gemini key', 'Reel Maker and Carousel Maker', 'No card, no trial'].map(x => (
                 <li key={x}><Check size={18} />{x}</li>
               ))}
             </ul>

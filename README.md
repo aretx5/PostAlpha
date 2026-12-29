@@ -1,6 +1,6 @@
 # PostAlpha
 
-A free toolbox + community for people who publish online — one account, 28 tools,
+A free toolbox + community for people who publish online — one account, 49 tools (complete official AlphaPost inside-dashboard toolset: 39 sidebar items + 34 home cards, deduped),
 AI powered by each user's own free Google Gemini key.
 
 **One account. Every tool. And people who answer.**
@@ -12,9 +12,22 @@ Deploys cleanly on Vercel.
 
 - **Auth** — real signup / login / logout, scrypt-hashed passwords, signed session cookie.
 - **Community** — categories, search, posts, comments, likes, pagination (10/page), moderation for admin.
-- **AI Studio** — 14 Gemini tools: social posts, blog/news/picture articles, script + 5 hooks,
+- **Complete toolbox** — Home, New post (gallery picker), Auto post, My website / Share from
+  my website (real RSS/Atom fetch + share), Turn a link into posts, Trending (country + niche),
+  Gemini (key page with real test call), Branding (saved brand bar), Posts, Accounts,
+  Prompts Content, Faceless Studio (24 topics, Gemini scenes, canvas video), Shorts Generator,
+  Threads Grow, Audio Maker, Music Scripts Maker, Video automation, Shorts Maker / Bee TikTok
+  (long video to vertical clips on-device), Pin Affiliate, Pin Maker (1000x1500), Video Translator
+  (SRT timestamps kept, .srt download), Insta/FB Carousel presets, Blogger (HTML export, honest
+  OAuth note), News Maker, Quiz Maker (playable + embed HTML), Bilibili, Pin Blogger,
+  Emulator Free (official downloads compared), Scripts Maker, Voice Maker (browser voices),
+  Video Editor (trim + text + brand bar), WordPress, Traffic Gainer, Pinterest Prompts,
+  Alpha Blogging (Gemini vision on the uploaded image), Keyword Research, AEO Checker, Community.
+- **AI Studio** — Gemini tools incl. social posts, blog/news/picture articles, script + 5 hooks,
   carousel text, captions + hashtags, keyword research, Pinterest prompts/captions/board plan,
-  trending topics, shorts ideas, translator. No key = clear message, never fake output.
+  trending, shorts ideas, translator, link posts, shorts generator, prompts content, Threads plan,
+  audio story, music scripts, Bilibili, traffic reel, pin affiliate/blogger, Blogger article,
+  faceless script. No key = clear message, never fake output.
 - **Composer + Queue** — write once, post to all connected accounts, schedule, drafts,
   honest per-target results.
 - **Real publishing today** (user's own tokens, encrypted AES-256-GCM at rest):
@@ -23,15 +36,30 @@ Deploys cleanly on Vercel.
   - **Facebook Page** — Page ID + Page access token, real Graph API feed post.
   - **Webhook** — real JSON POST (Make / Zapier / n8n / your server).
   - Free limit: 3 accounts per platform, enforced.
-- **Automations** — topic + target + schedule; "Run now" writes with Gemini and publishes for real;
-  `/api/cron/run` runs due automations and scheduled queue posts.
+- **Automations (AI writes for me)** — official-style fields: category/trending/own topic,
+  37 languages, picture design, post length, your link + text before link, series parts,
+  picture/carousel/hashtags, multiple target accounts, first comment, posts/day, wait hours,
+  from/until window. Config is stored as JSON (`automations.config`); the runner uses
+  topic/language/length/link/hashtags/series/carousel format and reports the first-comment
+  text honestly (platforms here do not support posting a first comment). Picture generation
+  is not attached to text posts yet. `/api/cron/run` runs due automations (wait + window
+  respected, UTC) and scheduled queue posts.
 - **Articles** — library, view, delete, one-click publish to WordPress.
 - **Reel Maker** — vertical 1080×1920 canvas video recorded in the browser
   (MP4 where supported, otherwise WebM), device voice preview.
 - **Carousel Maker** — 1080×1350 PNG slides, AI or manual text.
 - **AEO / SEO Checker** — fetches the real page, checks title/meta/H1/H2/schema/OG/canonical/
   viewport/alt text/word count, score + fixes, optional Gemini suggestions.
-- **Settings** — profile, Gemini key (masked, replace/remove), plan, delete account + data.
+- **Gemini keys** — up to 10 keys per user, paste several at once, each tested before saving,
+  stored AES-256-GCM encrypted (`users.gemini_keys_enc`), only masked last-4 shown; generation
+  rotates to the next key on quota/invalid-key errors.
+- **Tool fields/preview** — every tool page follows the official pattern: heading + subtext,
+  stat chips, numbered step cards, form fields, preview/output panel with empty state,
+  "What it does" 3 steps + FAQ. Shared: Gemini-key warning banner disabling Generate,
+  4 Text designs + preview languages, named voice picker (Puck/Charon/Fenrir/Kore/Aoede/
+  Leda/Zephyr via device voices), 130+ subject picker with search, 50-country Trending,
+  Branding design editor (20 styles, live preview, saved designs used by Pin/Carousel).
+- **Settings** — profile, Gemini keys summary, plan, delete account + data.
 - **Admin** — set `ADMIN_EMAIL`; that account gets `/app/admin` (users + post moderation).
 
 ## Honest platform limits

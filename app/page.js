@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { Check, ArrowRight, Facebook, Instagram, Youtube, Send, Pin, Twitter, MessageCircle, Globe, Video, Music2, AtSign, Cloud } from 'lucide-react';
 import { Header, Footer } from '@/components/chrome';
 import { Icon, api } from '@/components/ui';
-import { TOOLS, CATEGORIES } from '@/lib/tools';
+import { TOOLS, CATEGORIES, TOOL_COUNT } from '@/lib/tools';
+import { ToolCard, PlanComparison } from '@/components/tool-cards';
 
 const PLATFORM_CHIPS = [
   ['Facebook', Facebook], ['Instagram', Instagram], ['TikTok', Music2], ['YouTube', Youtube],
@@ -72,10 +73,10 @@ export default function Home() {
                 <p className="lead">Post one post to all your connected accounts in one click, turn topics and news into articles on your own blog, make AI reels and carousels, and ask other creators what is actually working. One free account for all of it.</p>
                 <div className="hero-cta">
                   <Link href="/signup" className="btn accent">Start free <ArrowRight size={17} /></Link>
-                  <Link href="/tools" className="btn ghost">Explore 28 tools</Link>
+                  <Link href="/tools" className="btn ghost">Explore {TOOL_COUNT} tools</Link>
                 </div>
                 <div className="hero-points">
-                  <span><Check size={16} /> 28 free tools</span>
+                  <span><Check size={16} /> {TOOL_COUNT} free tools</span>
                   <span><Check size={16} /> No monthly plan</span>
                   <span><Check size={16} /> One account for everything</span>
                 </div>
@@ -113,19 +114,12 @@ export default function Home() {
         <section className="section">
           <div className="wrap">
             <h2>Everything PostAlpha does</h2>
-            <p className="sub">28 free tools on one account, grouped by the job they do. Every card opens a real, working tool.</p>
+            <p className="sub">All {TOOL_COUNT} free tools on one account, grouped by the job they do. Every card below opens a real, working tool — nothing hidden.</p>
             {CATEGORIES.map(cat => (
               <div key={cat} style={{ marginBottom: 36 }}>
                 <h3 style={{ fontSize: 19, marginBottom: 14 }}>{cat} <span className="muted small">· {TOOLS.filter(x => x.cat === cat).length} tool{TOOLS.filter(x => x.cat === cat).length > 1 ? 's' : ''}</span></h3>
                 <div className="grid c4">
-                  {TOOLS.filter(x => x.cat === cat).map(tool => (
-                    <Link key={tool.name} href={tool.href} className="card tool-card">
-                      <span className="tool-ico"><Icon name={tool.icon} /></span>
-                      <h3>{tool.name}</h3>
-                      <p>{tool.desc}</p>
-                      <span className="small" style={{ color: 'var(--accent-dark)', fontWeight: 650 }}>Open tool →</span>
-                    </Link>
-                  ))}
+                  {TOOLS.filter(x => x.cat === cat).map(tool => <ToolCard key={tool.name} tool={tool} />)}
                 </div>
               </div>
             ))}
@@ -146,6 +140,14 @@ export default function Home() {
                 <div className="card" key={h}><div className="step-num">{i + 1}</div><h3>{h}</h3><p className="muted small" style={{ marginTop: 8 }}>{p}</p></div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap">
+            <h2>Free now, Plus when you grow</h2>
+            <p className="sub">Free gives 3 accounts on each platform and 4 blogs. Basic and Pro raise the limits and remove ads when they launch.</p>
+            <PlanComparison />
           </div>
         </section>
 

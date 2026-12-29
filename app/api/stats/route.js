@@ -15,6 +15,10 @@ export async function GET(req) {
     activeAutomations: automations.filter(a => a.user_id === user.id && a.active).length,
     accounts: accounts.filter(a => a.user_id === user.id).length,
     communityPosts: posts.filter(p => p.user_id === user.id).length,
+    waiting: queue.filter(q => q.user_id === user.id && ['draft', 'scheduled'].includes(q.status)).length,
+    failed: queue.filter(q => q.user_id === user.id && q.status === 'failed').length,
+    sent30: queue.filter(q => q.user_id === user.id && q.status === 'sent' && Date.now() - new Date(q.created_at).getTime() < 30 * 86400e3).length,
+    failed30: queue.filter(q => q.user_id === user.id && q.status === 'failed' && Date.now() - new Date(q.created_at).getTime() < 30 * 86400e3).length,
     hasGemini: !!user.gemini_key_enc,
   } : null;
   return json({

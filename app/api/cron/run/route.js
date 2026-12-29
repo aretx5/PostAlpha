@@ -1,6 +1,6 @@
 import { all, findUserById } from '@/lib/db';
 import { json, err } from '@/lib/auth';
-import { publishQueueItem, runAutomation } from '@/lib/runner';
+import { publishQueueItem, runAutomation, parseConfig } from '@/lib/runner';
 
 export async function GET(req) {
   const secret = process.env.CRON_SECRET || process.env.POSTALPHA_CRON_SECRET;
@@ -16,8 +16,15 @@ export async function GET(req) {
   const autoResults = [];
   for (const a of automations) {
     const last = a.last_run ? new Date(a.last_run).getTime() : 0;
-    const gapMs = (24 / Math.max(1, a.posts_per_day || 1)) * 3600 * 1000;
+    const cfg = parseConfig(a);
+    const waitH = parseFloat(cfg.waitHours);
+    const gapMs = (waitH > 0 ? waitH : 24 / Math.max(1, a.posts_per_day || 1)) * 3600 * 1000;
     if (now - last < gapMs) continue;
+    if (cfg.fromTime && cfg.untilTime) {
+      const h = new Date(now).getUTCHours();
+      const from = parseInt(cfg.fromTime), until = parseInt(cfg.untilTime);
+      if (!Number.isNaN(from) && !Number.isNaN(until) && (h < from || h >= until)) continue;
+    }
     const user = await findUserById(a.user_id);
     if (!user) continue;
     const r = await runAutomation(a, user);
