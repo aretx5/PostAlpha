@@ -3,7 +3,7 @@ import { json, err } from '@/lib/auth';
 import { publishQueueItem, runAutomation } from '@/lib/runner';
 
 export async function GET(req) {
-  const secret = process.env.CRON_SECRET;
+  const secret = process.env.CRON_SECRET || process.env.POSTALPHA_CRON_SECRET;
   const auth = req.headers.get('authorization') || '';
   const url = new URL(req.url);
   if (secret && auth !== `Bearer ${secret}` && url.searchParams.get('secret') !== secret)
